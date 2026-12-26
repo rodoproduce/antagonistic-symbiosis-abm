@@ -2,17 +2,82 @@
 
 **Rodrigo Alejandro Belsito** · [ORCID](https://orcid.org/0009-0000-4904-896X) · Independent Researcher, Mar del Plata, Argentina
 
-[Corrected working paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Zenodo archive for all versions](https://doi.org/10.5281/zenodo.25668613)
+[Working paper v1.1.0](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Zenodo archive for all versions](https://doi.org/10.5281/zenodo.25668613)
 
-This repository contains the Python model and data for *Antagonistic Symbiosis and Distributed Rationalization: An Agent-Based Model of Emergent Tribal Cohesion in Digital Networks*. The four experiments contain 1,135 simulated runs. They use no human participant data.
+This repository contains the Python model and data for *Antagonistic Symbiosis and Distributed Rationalization: An Agent-Based Model of Emergent Tribal Cohesion in Digital Networks*. The four original experiments contain 1,135 simulated runs. An exploratory extension adds 160 control trajectories. All data are simulated.
 
-## Correction in v1.0.1
+## What's new in v1.1.0
 
-Use the corrected working paper for interpretation. The [original release](https://doi.org/10.5281/zenodo.25668614) remains available. The model, simulation outputs and figures are unchanged. The corrections concern the description of the experiments and the analysis of their results.
+After inspecting experiment 3, we added two controls to explore whether the timing of non-local exposure matters. This comparison was **exploratory and unregistered**. The original model rules, 1,135 simulation runs and four original experiments remain unchanged. The paper and figures now use *within-group opinion similarity* for the index C, stored in the original data as `tribe_cohesion` or `cohesion_mean`.
 
-- **Parameters and timing.** The experiments use γ = 0.12 and λ = 0.55 when rationalization is active. The update for rationalization uses the newly computed threat. The global sampling description now includes how self-draws are handled.
-- **Matched comparisons.** Each experiment reuses seed indices across conditions. The paper reports paired differences and counts. The original unpaired statistics in `results/summary_stats.json` are preserved for traceability. Use `check_results.py` for the corrected comparisons.
-- **Interpretation.** The grid does not locate a precise critical threshold. The exposure change takes effect at update 250, so the legacy `pol_pre` column already includes that update. The study measures persistence through step 500. A permanent equilibrium and the effects of real platform policies remain open questions.
+[Table 3 and methods](paper/main.pdf) · [Paired data](results/exposure_control.csv) · [Simulation script](exposure_control.py) · [Summary checks](check_exposure.py)
+
+### Three exposure schedules
+
+Each of the 40 seeds (3000–3039) in each regime gives three trajectories for 200 agents over 500 updates. M1 has antagonistic coupling alone. M3 adds distributed rationalization. With non-local sampling active, each draw has a 45% chance of sampling from the entire population, favoring extreme opinions. Otherwise it selects a network neighbor.
+
+1. **Continuous** keeps non-local sampling active throughout.
+2. **Always local** samples only neighbors from update 1.
+3. **Withdrawal** shares the continuous history through update 249. Beginning at update 250 it samples only neighbors. This recovers the archived experiment 3 condition.
+
+The two new controls contribute 160 additional trajectories. The 80 withdrawal trajectories are replays of existing runs. These three schedules share initial conditions within each seed and regime. The random number generator uses fewer draws for local sampling, so the noise realizations can differ after the schedules diverge.
+
+### Mean polarization by comparison
+
+Each comparison spans 251 updates. At step 251 the local column describes always-local sampling. At step 500 it describes withdrawal from update 250. The reference column is continuous exposure at the indicated step.
+
+| Regime | Step | Continuous | Local | Local − continuous | Relative difference | Lower under local |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| M1 | 251 | 0.277848 | 0.180861 | −0.096986 | −34.91% | 39/40 |
+| M1 | 500 | 0.275787 | 0.259324 | −0.016462 | −5.97% | 38/40 |
+| M3 | 251 | 0.502658 | 0.458306 | −0.044352 | −8.82% | 38/40 |
+| M3 | 500 | 0.503575 | 0.481457 | −0.022118 | −4.39% | 38/40 |
+
+Polarization is the variance of opinions. The relative difference is 100 × (local mean − continuous mean) / continuous mean, calculated before rounding. The late absolute gap is smaller than the early absolute gap for 38/40 M1 seeds and 34/40 M3 seeds. The contrasts share seeds and use different starting states and observation times. They cannot establish when a group forms, whether it becomes independent of a platform, or whether a real policy would have this effect.
+
+### Data dictionary
+
+Each row in `results/exposure_control.csv` is one regime and seed. In the field names, `on` denotes continuous exposure, `off` denotes late withdrawal and `never` denotes always-local sampling.
+
+| Field | Meaning |
+| --- | --- |
+| `regime`, `seed` | Model condition and seed. In experiment 3, replicate = seed − 3000. |
+| `pol_249` | Polarization before withdrawal, shared by continuous and withdrawal runs |
+| `pol_251_on`, `pol_251_never` | Continuous and always-local polarization at step 251 |
+| `pol_500_on`, `pol_500_off`, `pol_500_never` | Endpoints for all three schedules at step 500 |
+| `early_difference` | Always local minus continuous at step 251 |
+| `difference_off_minus_on` | Withdrawal minus continuous at step 500 |
+| `late_minus_early` | Signed late difference minus signed early difference |
+
+The absolute-gap count compares the magnitudes of the two differences. The signed field in the last row is a separate quantity.
+
+## Reproduction
+
+Run these read-only checks from the repository root with Python 3.9 or later and the standard library.
+
+```bash
+python check_results.py
+python check_exposure.py
+```
+
+To repeat the simulations, use the project dependencies. The exploratory replay was tested on Python 3.12.16 with NumPy 2.3.5.
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python exposure_control.py
+```
+
+The default replay checks all 80 rows to absolute tolerance 1e-10 and leaves the files untouched. To regenerate files, use a separate checkout. The first two commands below replace the original outputs and figures. The last command writes the exploratory CSV.
+
+```bash
+python -m src.experiments
+python -m src.plots
+python exposure_control.py --write
+```
+
+Compile the paper from `paper/` with `tectonic main.tex`. The figure PDFs and bibliography are included.
+
 
 ## What the model shows
 
@@ -25,35 +90,21 @@ Use the corrected working paper for interpretation. The [original release](https
 
 **Convergence.** At step 100, mean variance was 0.000323 in M0 and 0.079970 in M2. Both ended with every agent within the moderate range. Rationalization alone delayed convergence under these conditions.
 
-**Interaction.** Adding rationalization to the antagonistic regime increased mean final polarization by 84.8%, calculated before rounding. The paired interaction (M3 − M1) − (M2 − M0) was positive for polarization and for within-group cohesion in all 40 seed blocks.
+**Interaction.** Adding rationalization to the antagonistic regime increased mean final polarization by 84.8%, calculated before rounding. The paired interaction (M3 − M1) − (M2 − M0) was positive for polarization and for within-group opinion similarity in all 40 seed blocks.
 
-**Persistence.** From step 250 to step 500, M3 retained 95.77% of its reference polarization on average and M1 retained 93.32%. The mean difference was 2.45 percentage points. M3 started higher and its mean absolute decline was slightly larger. The experiment lacks a comparison arm with continued non-local exposure.
+**Persistence.** From step 250 to step 500, M3 retained 95.77% of its reference polarization on average and M1 retained 93.32%. The mean difference was 2.45 percentage points. M3 started higher and its mean absolute decline was slightly larger. The v1.1.0 extension compares these runs with continuous exposure.
 
-## Reproduce the comparisons
+## Correction in v1.0.1
 
-Run the following command from the repository root with Python 3.9 or later. It uses only the standard library, reads the archived CSV files and checks the results against the working paper.
+See the [v1.0.1 archive](https://doi.org/10.5281/zenodo.25669270) for the original corrections. The [original release](https://doi.org/10.5281/zenodo.25668614) remains available. The model, simulation outputs and figures in v1.0.1 were unchanged. The corrections concern the description of the experiments and the analysis of their results.
 
-```bash
-python check_results.py
-```
-
-To run the five model tests, install the dependencies first.
-
-```bash
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-```
-
-To regenerate the simulation outputs and plots, use a separate checkout. These two commands write files under `results/` and `paper/figures/`.
-
-```bash
-python -m src.experiments
-python -m src.plots
-```
+- **Parameters and timing.** The experiments use γ = 0.12 and λ = 0.55 when rationalization is active. The update for rationalization uses the newly computed threat. The global sampling description now includes how self-draws are handled.
+- **Matched comparisons.** Each experiment reuses seed indices across conditions. The paper reports paired differences and counts. The original unpaired statistics in `results/summary_stats.json` are preserved for traceability. Use `check_results.py` for the corrected comparisons.
+- **Interpretation.** The grid does not locate a precise critical threshold. The exposure change takes effect at update 250, so the legacy `pol_pre` column already includes that update. The study measures persistence through step 500. A permanent equilibrium and the effects of real platform policies remain open questions.
 
 ## Research context and use of AI
 
-The conceptual framework comes from Rodrigo Alejandro Belsito's book [*Tribalismo Digital*](https://rodrigobelsito.wordpress.com/tribalismo-digital/) (2026). Google Gemini assisted with code and simulations. OpenAI Codex assisted with drafting and editing, translation of excerpts from Spanish, figure layout, comparison of matched runs, and technical checks. The author has yet to verify the extent of AI-generated wording in the original working paper.
+The conceptual framework comes from Rodrigo Alejandro Belsito's book [*Tribalismo Digital*](https://rodrigobelsito.wordpress.com/tribalismo-digital/) (2026). Google Gemini assisted with code and simulations. OpenAI Codex assisted with drafting and editing, translation from Spanish, figure layout, paired comparisons, code for the exploratory analysis, its execution and technical checks. The extent of AI-generated wording in the original working paper remains to be verified by the author.
 
 ## License
 

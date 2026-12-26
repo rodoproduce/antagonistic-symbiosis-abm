@@ -1,0 +1,305 @@
+{
+  "total_simulation_runs": 1135,
+  "exp1_ablation": {
+    "regimes": {
+      "M0_Baseline": {
+        "polarization": {
+          "mean": 0.0003,
+          "sd": 0.0,
+          "ci95": 0.0
+        },
+        "bimodality": {
+          "mean": 0.3415,
+          "sd": 0.0376,
+          "ci95": 0.0116
+        },
+        "tribe_cohesion": {
+          "mean": 0.9782,
+          "sd": 0.0018,
+          "ci95": 0.0005
+        },
+        "inter_tribe_gap": {
+          "mean": 0.0315,
+          "sd": 0.0035,
+          "ci95": 0.0011
+        },
+        "extremity": {
+          "mean": 0.0192,
+          "sd": 0.0042,
+          "ci95": 0.0013
+        },
+        "mean_rationalization": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0
+        },
+        "moderate_share": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "ci95": 0.0
+        }
+      },
+      "M1_Symbiosis": {
+        "polarization": {
+          "mean": 0.2675,
+          "sd": 0.011,
+          "ci95": 0.0034
+        },
+        "bimodality": {
+          "mean": 0.986,
+          "sd": 0.0026,
+          "ci95": 0.0008
+        },
+        "tribe_cohesion": {
+          "mean": 0.9387,
+          "sd": 0.0047,
+          "ci95": 0.0015
+        },
+        "inter_tribe_gap": {
+          "mean": 1.0381,
+          "sd": 0.0198,
+          "ci95": 0.0061
+        },
+        "extremity": {
+          "mean": 0.5164,
+          "sd": 0.0106,
+          "ci95": 0.0033
+        },
+        "mean_rationalization": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0
+        },
+        "moderate_share": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0
+        }
+      },
+      "M2_Rationalization": {
+        "polarization": {
+          "mean": 0.0003,
+          "sd": 0.0,
+          "ci95": 0.0
+        },
+        "bimodality": {
+          "mean": 0.3411,
+          "sd": 0.0388,
+          "ci95": 0.012
+        },
+        "tribe_cohesion": {
+          "mean": 0.9772,
+          "sd": 0.0031,
+          "ci95": 0.001
+        },
+        "inter_tribe_gap": {
+          "mean": 0.0331,
+          "sd": 0.0079,
+          "ci95": 0.0024
+        },
+        "extremity": {
+          "mean": 0.0229,
+          "sd": 0.0086,
+          "ci95": 0.0027
+        },
+        "mean_rationalization": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "ci95": 0.0
+        },
+        "moderate_share": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "ci95": 0.0
+        }
+      },
+      "M3_Full": {
+        "polarization": {
+          "mean": 0.4945,
+          "sd": 0.0116,
+          "ci95": 0.0036
+        },
+        "bimodality": {
+          "mean": 0.9949,
+          "sd": 0.0007,
+          "ci95": 0.0002
+        },
+        "tribe_cohesion": {
+          "mean": 0.9499,
+          "sd": 0.0033,
+          "ci95": 0.001
+        },
+        "inter_tribe_gap": {
+          "mean": 1.4094,
+          "sd": 0.0154,
+          "ci95": 0.0048
+        },
+        "extremity": {
+          "mean": 0.7036,
+          "sd": 0.008,
+          "ci95": 0.0025
+        },
+        "mean_rationalization": {
+          "mean": 0.9855,
+          "sd": 0.0015,
+          "ci95": 0.0005
+        },
+        "moderate_share": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": 0.0
+        }
+      }
+    },
+    "comparisons": {
+      "M3_Full_vs_M0_Baseline": {
+        "polarization_d": 60.422,
+        "polarization_p": 1.435085306393668e-14,
+        "polarization_u": 1600.0,
+        "cohesion_d": -10.672,
+        "cohesion_p": 1.435085306393668e-14,
+        "cohesion_u": 0.0
+      },
+      "M3_Full_vs_M1_Symbiosis": {
+        "polarization_d": 20.087,
+        "polarization_p": 1.435085306393668e-14,
+        "polarization_u": 1600.0,
+        "cohesion_d": 2.739,
+        "cohesion_p": 1.7578799106058602e-13,
+        "cohesion_u": 1566.0
+      },
+      "M1_Symbiosis_vs_M0_Baseline": {
+        "polarization_d": 34.27,
+        "polarization_p": 1.435085306393668e-14,
+        "polarization_u": 1600.0,
+        "cohesion_d": -11.048,
+        "cohesion_p": 1.435085306393668e-14,
+        "cohesion_u": 0.0
+      },
+      "M2_Rationalization_vs_M0_Baseline": {
+        "polarization_d": 0.397,
+        "polarization_p": 0.11789814599479176,
+        "polarization_u": 963.0,
+        "cohesion_d": -0.367,
+        "cohesion_p": 0.20231566819157465,
+        "cohesion_u": 667.0
+      }
+    },
+    "n_replicates": 40
+  },
+  "exp2_phase_sweep": {
+    "n_grid_cells": 49,
+    "n_replicates_per_cell": 15,
+    "total_runs": 735,
+    "low_corner": {
+      "alpha": 0.0,
+      "beta": 0.0,
+      "polarization": 0.0004,
+      "cohesion": 0.9755
+    },
+    "mid_cell": {
+      "alpha": 0.75,
+      "beta": 0.3,
+      "polarization": 0.4501,
+      "cohesion": 0.9503
+    },
+    "high_corner": {
+      "alpha": 1.5,
+      "beta": 0.6,
+      "polarization": 0.6551,
+      "cohesion": 0.9589
+    }
+  },
+  "exp3_hysteresis": {
+    "n_replicates": 40,
+    "shock_step": 250,
+    "M1_Symbiosis_Only": {
+      "pol_pre_mean": 0.2778,
+      "pol_end_mean": 0.2593,
+      "pol_retention_pct_mean": 93.32,
+      "pol_retention_pct_sd": 3.56,
+      "coh_end_mean": 0.8851
+    },
+    "M3_Full_With_Rationalization": {
+      "pol_pre_mean": 0.5027,
+      "pol_end_mean": 0.4815,
+      "pol_retention_pct_mean": 95.77,
+      "pol_retention_pct_sd": 2.76,
+      "coh_end_mean": 0.9132
+    },
+    "retention_comparison": {
+      "cohens_d": 0.769,
+      "mannwhitney_u": 1116.0,
+      "p_value": 0.0023981875625575517
+    }
+  },
+  "exp4_robustness": {
+    "n_replicates": 20,
+    "conditions": {
+      "WS_N200": {
+        "M0_Baseline": {
+          "polarization_mean": 0.0003,
+          "polarization_sd": 0.0,
+          "cohesion_mean": 0.9782,
+          "cohesion_sd": 0.0016,
+          "bimodality_mean": 0.3416
+        },
+        "M3_Full": {
+          "polarization_mean": 0.4943,
+          "polarization_sd": 0.0111,
+          "cohesion_mean": 0.9502,
+          "cohesion_sd": 0.0029,
+          "bimodality_mean": 0.995
+        }
+      },
+      "SBM_N200": {
+        "M0_Baseline": {
+          "polarization_mean": 0.0003,
+          "polarization_sd": 0.0,
+          "cohesion_mean": 0.9793,
+          "cohesion_sd": 0.0017,
+          "bimodality_mean": 0.3674
+        },
+        "M3_Full": {
+          "polarization_mean": 0.4918,
+          "polarization_sd": 0.0166,
+          "cohesion_mean": 0.9507,
+          "cohesion_sd": 0.0086,
+          "bimodality_mean": 0.9951
+        }
+      },
+      "ER_N200": {
+        "M0_Baseline": {
+          "polarization_mean": 0.0003,
+          "polarization_sd": 0.0,
+          "cohesion_mean": 0.979,
+          "cohesion_sd": 0.0021,
+          "bimodality_mean": 0.3604
+        },
+        "M3_Full": {
+          "polarization_mean": 0.4949,
+          "polarization_sd": 0.011,
+          "cohesion_mean": 0.9521,
+          "cohesion_sd": 0.0028,
+          "bimodality_mean": 0.9953
+        }
+      },
+      "WS_N500": {
+        "M0_Baseline": {
+          "polarization_mean": 0.0003,
+          "polarization_sd": 0.0,
+          "cohesion_mean": 0.978,
+          "cohesion_sd": 0.0011,
+          "bimodality_mean": 0.3368
+        },
+        "M3_Full": {
+          "polarization_mean": 0.4959,
+          "polarization_sd": 0.0085,
+          "cohesion_mean": 0.9511,
+          "cohesion_sd": 0.0022,
+          "bimodality_mean": 0.9952
+        }
+      }
+    }
+  }
+}

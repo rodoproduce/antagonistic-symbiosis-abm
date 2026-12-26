@@ -32,7 +32,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\footnotesize\color{slate} Antagonistic Symbiosis and Distributed Rationalization (Preprint)}
+\lhead{\footnotesize\color{slate} Antagonistic Symbiosis and Distributed Rationalization (Working paper)}
 \rhead{\footnotesize\color{slate} R. A. Belsito}
 \cfoot{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -54,14 +54,14 @@ An Agent-Based Model of Emergent Tribal Cohesion in Digital Networks}}
   \small \href{https://orcid.org/0009-0000-4904-896X}{ORCID 0009-0000-4904-896X} \enspace\textbar\enspace \href{https://rodrigobelsito.wordpress.com/}{\texttt{rodrigobelsito.wordpress.com}}
 }
 
-\date{December 2026 --- Corrected working paper, version 1.0.1}
+\date{December 2026 --- Working paper, version 1.1.0}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-\noindent Drawing on the conceptual framework of antagonistic symbiosis and distributed rationalization, we formulate a continuous-opinion agent-based model documented under the ODD protocol. Each agent holds an opinion, a perceived out-group threat level, and a stock of in-group rationalization. Across 1,135 simulation runs, we compare four regimes, vary antagonistic coupling and non-local exposure on a 49-cell grid, switch off non-local exposure, and examine alternative network topologies. With antagonistic coupling disabled, the baseline and rationalization-only regimes both converge near the center by step 300. Convergence is slower with rationalization. With antagonistic coupling enabled, mean final opinion variance increases from 0.2675 to 0.4945 when rationalization is added, an increase of 84.8\%. Mean within-group cohesion increases from 0.9387 to 0.9499. In the intervention experiment, non-local exposure is disabled at step 250. Mean retention of polarization from step 250 to step 500 is 95.77\% with both mechanisms and 93.32\% with antagonistic coupling alone. Both regimes are already polarized at step 250. These comparisons describe simulated populations over a finite observation period.
+\noindent We use an agent-based model of opinion dynamics to examine antagonistic symbiosis and distributed rationalization. Four experiments with 1,135 runs compare model regimes, exposure levels and network structures. Without antagonistic coupling, rationalization delays convergence toward the center. With antagonistic coupling, adding rationalization raises mean final opinion variance from 0.2675 to 0.4945 (84.8\%) and within-group opinion similarity from 0.9387 to 0.9499. After non-local exposure ends at update 250, the full model retains an average of 95.77\% of its step-250 polarization at step 500. An exploratory extension adds 160 control trajectories. Relative to continuous exposure, mean polarization in the full model is 8.82\% lower at step 251 when sampling is local from the outset and 4.39\% lower at step 500 when local-only sampling begins at update 250. Both contrasts span 251 updates. Their different starting states and observation times limit inferences about why polarization persists.
 
 \vspace{4pt}
 \noindent\textbf{Keywords:} agent-based modeling; affective polarization; antagonistic symbiosis; distributed rationalization; opinion dynamics; polarization persistence; digital tribalism.
@@ -82,7 +82,7 @@ The model draws on two mechanisms proposed in \textit{Tribalismo Digital}.\footn
 
 In this paper, we formalize both mechanisms in a parsimonious, reproducible agent-based model and evaluate three falsifiable hypotheses:
 \begin{itemize}
-  \item \textbf{H1 (Super-Additive Synergy):} While distributed rationalization alone cannot trigger polarization with antagonistic coupling disabled, coupling it with antagonistic symbiosis produces substantially higher polarization and tighter within-tribe cohesion than antagonistic symbiosis alone.
+  \item \textbf{H1 (Super-Additive Synergy):} While distributed rationalization alone cannot trigger polarization with antagonistic coupling disabled, coupling it with antagonistic symbiosis produces substantially higher polarization and greater within-group opinion similarity than antagonistic symbiosis alone.
   \item \textbf{H2 (Algorithmic Phase Transition):} Increasing non-local extremity-biased exposure ($\beta$) and antagonistic coupling ($\alpha$) drives a sharp transition from moderate consensus to entrenched bimodal tribalism.
   \item \textbf{H3 (Post-Intervention Persistence).} Once distributed rationalization accumulates, disabling algorithmic amplification ($\beta \to 0$) fails to restore consensus, with higher polarization predicted for the combined regime at the end of the observation period.
 \end{itemize}
@@ -102,7 +102,7 @@ Parallel insights from cognitive psychology suggest why such backfire effects be
 To ensure transparency and exact replicability, we describe the model following the updated ODD (Overview, Design concepts, Details) protocol \citep{grimm2020odd}.
 
 \subsection{Purpose and Patterns}
-The purpose of the model is theoretical exploration: to evaluate how antagonistic symbiosis and distributed rationalization interact on social networks to generate bimodal polarization, tight within-tribe cohesion, and persistence after a change in algorithmic exposure. Target macro-level patterns include unimodal consensus under baseline drift, sharp bimodal divergence under antagonistic coupling, and asymmetric persistence following intervention.
+The purpose of the model is theoretical exploration: to evaluate how antagonistic symbiosis and distributed rationalization interact on social networks to generate bimodal polarization, high within-group opinion similarity, and persistence after a change in algorithmic exposure. Target macro-level patterns include unimodal consensus under baseline drift, sharp bimodal divergence under antagonistic coupling, and asymmetric persistence following intervention.
 
 \subsection{Entities, State Variables, and Scales}
 The model consists of $N$ individual agents ($N=200$ in baseline experiments; $N=500$ in scale checks) connected by a static undirected social network $G=(V,E)$ with target mean degree $8$. Each agent $i \in \{1,\dots,N\}$ is characterized at discrete time step $t \in \{0, 1, \dots, T\}$ by three continuous state variables:
@@ -116,7 +116,7 @@ The model consists of $N$ individual agents ($N=200$ in baseline experiments; $N
 At each discrete step $t$, all agents update synchronously in four sequential sub-steps: (1) partner selection (local neighbor vs.\ non-local algorithmic feed), (2) opinion update incorporating in-group assimilation, out-group repulsion, pragmatic moderation drift, and idiosyncratic noise, (3) perceived threat update, and (4) distributed rationalization update.
 
 \subsection{Design Concepts}
-\textit{Emergence:} Macro-level bipolarization, within-tribe cohesion, and post-shock persistence emerge from micro-level interactions without imposed group labels. \textit{Adaptation:} Agents dynamically adjust their effective openness $\varepsilon_i^{\mathrm{eff}}(t)$ as rationalization accumulates. \textit{Sensing:} Agents observe only the current opinion $x_j(t)$ of their sampled interaction partner $j$. \textit{Stochasticity:} Initial opinions, network wiring, partner sampling, and Gaussian dissent noise are stochastic and controlled via explicit random seeds.
+\textit{Emergence:} Macro-level bipolarization, within-group opinion similarity, and post-shock persistence emerge from micro-level interactions without imposed group labels. \textit{Adaptation:} Agents dynamically adjust their effective openness $\varepsilon_i^{\mathrm{eff}}(t)$ as rationalization accumulates. \textit{Sensing:} Agents observe only the current opinion $x_j(t)$ of their sampled interaction partner $j$. \textit{Stochasticity:} Initial opinions, network wiring, partner sampling, and Gaussian dissent noise are stochastic and controlled via explicit random seeds.
 
 \subsection{Initialization and Input Data}
 Opinions are initialized uniformly as $x_i(0) \sim \mathcal{U}(-1,1)$ (with a mild $\pm 0.15$ community offset in the Stochastic Block Model condition, clipped to the opinion bounds). Threat starts at $\tau_i(0) = 0$, and rationalization starts at $r_i(0) = 0.10$ when enabled ($0$ when disabled). No external empirical input data are used. The Watts--Strogatz rewiring probability is $0.15$. In the two equal blocks of the stochastic block model, $p_{\mathrm{out}}=0.15p_{\mathrm{in}}$. Isolated agents are connected to a randomly selected peer.
@@ -185,9 +185,9 @@ $\delta_r$ & Rationalization decay & Forgetting rate of unreinforced justificati
 
 \section{Experimental Design and Evaluation Metrics}
 
-We report (1) \textbf{polarization} $\mathrm{Var}(x) \in [0,1]$, (2) \textbf{Sarle's bimodality coefficient} $b = (g_1^2 + 1) / g_2$, with skewness $g_1$ and Pearson kurtosis $g_2$ (the fourth standardized moment), (3) \textbf{within-tribe cohesion} $C = \mathrm{clip}(1 - \bar{s}_{\mathrm{hemi}}/0.5, 0, 1)$, where $\bar{s}_{\mathrm{hemi}}$ is the mean of the standard deviations in the negative ($x<0$) and positive ($x \ge 0$) halves, and (4) \textbf{inter-tribe gap} $\Delta\bar{x} = \bar{x}_{+} - \bar{x}_{-} \in [0,2]$. We also report the moderate share ($|x_i| < 0.25$). The cutoff $b>0.555$ is descriptive. If either half is empty, cohesion uses the overall standard deviation and the gap is zero.
+We report (1) \textbf{polarization} $\mathrm{Var}(x) \in [0,1]$, (2) \textbf{Sarle's bimodality coefficient} $b = (g_1^2 + 1) / g_2$, with skewness $g_1$ and Pearson kurtosis $g_2$ (the fourth standardized moment), (3) \textbf{within-group opinion similarity} $C = \mathrm{clip}(1 - \bar{s}_{\mathrm{hemi}}/0.5, 0, 1)$, where $\bar{s}_{\mathrm{hemi}}$ is the mean of the standard deviations for agents with negative ($x<0$) and nonnegative ($x \ge 0$) opinions, and (4) \textbf{inter-tribe gap} $\Delta\bar{x} = \bar{x}_{+} - \bar{x}_{-} \in [0,2]$. We also report the moderate share ($|x_i| < 0.25$). The cutoff $b>0.555$ is descriptive. If either group is empty, $C$ uses the overall standard deviation and the gap is zero. High $C$ can also arise near consensus. The index measures how closely opinions cluster on each side of zero and leaves group loyalty and tolerance of dissent unmeasured.
 
-Four computational experiments comprised $1{,}135$ runs. Seeds recur across conditions within each experiment.
+The four original experiments comprised $1{,}135$ runs. An exploratory extension of experiment~3 adds $160$ control trajectories (Table~\ref{tab:exposure}). Seeds recur across conditions within each experiment.
 \begin{enumerate}
   \item \textbf{Four-regime ablation} ($40$ seeds, $160$ runs). On Watts--Strogatz networks, $\beta=0.30$. M0 and M2 use $\alpha=0$, M1 and M3 use $\alpha=0.85$. For M0 and M1, $(\gamma,\lambda,r_i(0))=(0,0,0)$. For M2 and M3, these values are $(0.12,0.55,0.10)$.
   \item \textbf{2D Phase Sweep ($49$ cells $\times 15$ replicates; $735$ runs):} Varying $\alpha \in [0, 1.5]$ and $\beta \in [0, 0.6]$ in the full model with $(\gamma,\lambda)=(0.12,0.55)$.
@@ -210,7 +210,7 @@ Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} summarize the ablation ou
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
-\textbf{Regime} & \textbf{Polarization $\mathrm{Var}(x)$} & \textbf{Bimodality $b$} & \textbf{Cohesion $C$} & \textbf{Inter-Tribe Gap} & \textbf{Moderates (\%)} \\
+\textbf{Regime} & \textbf{Polarization $\mathrm{Var}(x)$} & \textbf{Bimodality $b$} & \shortstack{\textbf{Within-group}\\\textbf{opinion similarity $C$}} & \textbf{Inter-Tribe Gap} & \textbf{Moderates (\%)} \\
 \midrule
 M0: Baseline (BC) & $0.000318 \pm 0.000038$ & $0.3415 \pm 0.0376$ & $0.9782 \pm 0.0018$ & $0.0315 \pm 0.0035$ & $100.0$ \\
 M1: Symbiosis Only & $0.2675 \pm 0.0110$ & $0.9860 \pm 0.0026$ & $0.9387 \pm 0.0047$ & $1.0381 \pm 0.0198$ & $0.0$ \\
@@ -221,18 +221,18 @@ M2: Rationalization Only & $0.000334 \pm 0.000045$ & $0.3411 \pm 0.0388$ & $0.97
 }
 \end{table}
 
-Introducing antagonistic symbiosis alone (M1) produces mean final polarization of $0.2675$. When both mechanisms operate jointly (M3), mean polarization increases to $0.4945$ ($+84.8\%$ using unrounded means). Mean within-tribe cohesion increases from $0.9387$ to $0.9499$. The paired interaction is positive in all 40 replicates for both polarization and cohesion, with mean contrasts of $0.22698$ and $0.01210$, respectively (H1).
+Introducing antagonistic symbiosis alone (M1) produces mean final polarization of $0.2675$. When both mechanisms operate jointly (M3), mean polarization increases to $0.4945$ ($+84.8\%$ using unrounded means). Mean within-group opinion similarity increases from $0.9387$ to $0.9499$. The paired interaction is positive in all 40 replicates for both polarization and within-group opinion similarity, with mean contrasts of $0.22698$ and $0.01210$, respectively (H1).
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{figures/fig1_ablation_trajectories.pdf}
-  \caption{Four-regime ablation dynamics ($n=40$ replicates, shaded bands show $\pm 1$ SD). M0 and M2 converge to unimodal consensus; M1 generates moderate bipolarity; M3 produces super-additive polarization and tighter within-tribe cohesion.}
+  \caption{Four-regime ablation dynamics ($n=40$ replicates, shaded bands show $\pm 1$ SD). M0 and M2 converge near the center. M3 shows super-additive polarization and greater within-group opinion similarity than M1.}
   \label{fig:ablation}
 \end{figure}
 
 \subsection{Antagonistic coupling and non-local exposure (H2)}
 
-Figure~\ref{fig:phase} maps final polarization and within-tribe cohesion across 49 cells. At $\alpha=0$, mean variance ranges from $0.000314$ to $0.001257$ across the seven exposure levels. At $\alpha=0.25$, the first positive value tested, mean variance ranges from $0.109$ to $0.181$ and the mean bimodality coefficient already exceeds $0.80$ in every cell. Mean variance reaches $0.4501$ at $(\alpha,\beta)=(0.75,0.30)$ and $0.6551$ at $(1.50,0.60)$. The grid shows a strong association with antagonistic coupling. Its resolution is insufficient to locate a critical threshold or establish a phase transition (H2).
+Figure~\ref{fig:phase} maps final polarization and within-group opinion similarity across 49 cells. At $\alpha=0$, mean variance ranges from $0.000314$ to $0.001257$ across the seven exposure levels. At $\alpha=0.25$, the first positive value tested, mean variance ranges from $0.109$ to $0.181$ and the mean bimodality coefficient already exceeds $0.80$ in every cell. Mean variance reaches $0.4501$ at $(\alpha,\beta)=(0.75,0.30)$ and $0.6551$ at $(1.50,0.60)$. The grid shows a strong association with antagonistic coupling. Its resolution is insufficient to locate a critical threshold or establish a phase transition (H2).
 
 \begin{figure}[!htbp]
   \centering
@@ -243,7 +243,7 @@ Figure~\ref{fig:phase} maps final polarization and within-tribe cohesion across 
 
 \subsection{Persistence after non-local exposure ends (H3)}
 
-Experiment 3 sets $\beta=0$ beginning with update 250. The reference observation at $t=250$ already includes that update. From $t=250$ to $500$, mean polarization falls from $0.5027$ to $0.4815$ in M3 and from $0.2778$ to $0.2593$ in M1. Mean retention, computed as the average of the individual ratios, is $95.77\%$ in M3 and $93.32\%$ in M1. The mean difference is $2.45$ percentage points. M3 retains a larger fraction in 33 of 40 pairs. The absolute declines are $0.0213$ and $0.0185$, respectively. Both populations remain polarized through step 500 (Figure~\ref{fig:hysteresis}). The different starting levels and the absence of a continuing-exposure control limit causal interpretation. A permanent polarization floor remains untested (H3).
+Experiment 3 sets $\beta=0$ beginning with update 250. The reference observation at $t=250$ already includes that update. From $t=250$ to $500$, mean polarization falls from $0.5027$ to $0.4815$ in M3 and from $0.2778$ to $0.2593$ in M1. Mean retention, computed as the average of the individual ratios, is $95.77\%$ in M3 and $93.32\%$ in M1. The mean difference is $2.45$ percentage points. M3 retains a larger fraction in 33 of 40 pairs. The absolute declines are $0.0213$ and $0.0185$, respectively. Both populations remain polarized through step 500 (Figure~\ref{fig:hysteresis}). These retention ratios compare two observations within each run. Persistence beyond step 500 remains untested (H3).
 
 \begin{figure}[!htbp]
   \centering
@@ -252,6 +252,37 @@ Experiment 3 sets $\beta=0$ beginning with update 250. The reference observation
   \label{fig:hysteresis}
 \end{figure}
 
+\subsection{Exploratory extension of experiment 3}
+
+After examining the original results, we added two controls for each of the 40 seeds in M1 and M3. One keeps the probability of global sampling at $\beta=0.45$ for all 500 updates. The other uses only local contacts from the outset ($\beta=0$). We also reproduced the 80 original withdrawal runs. All three schedules start with the same network and opinions within each seed and regime. Withdrawal and continuous exposure share their history through step 249. Local sampling consumes fewer random draws, so the subsequent noise can differ across schedules.
+
+We compare 251 updates of local sampling with continuous exposure in two windows. The early comparison uses local contacts from update 1 and measures polarization at step 251. The late comparison switches to local contacts at update 250 and measures polarization at step 500. Each contrast uses the continuous-exposure mean at the corresponding endpoint.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exploratory comparison of mean opinion variance across 40 seeds per regime. Local updates identify the interval of each comparison.}
+\label{tab:exposure}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Regime & Local updates & Step & Continuous & Local & Difference & Relative \\
+\midrule
+M1 & 1--251   & 251 & 0.277848 & 0.180861 & $-0.096986$ & $-34.91\%$ \\
+M1 & 250--500 & 500 & 0.275787 & 0.259324 & $-0.016462$ & $-5.97\%$ \\
+\addlinespace
+M3 & 1--251   & 251 & 0.502658 & 0.458306 & $-0.044352$ & $-8.82\%$ \\
+M3 & 250--500 & 500 & 0.503575 & 0.481457 & $-0.022118$ & $-4.39\%$ \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize Difference equals the local mean minus the continuous mean. Relative difference divides this quantity by the continuous mean and multiplies by 100. Calculations use unrounded means.
+\end{minipage}
+\end{table}
+
+In M3, the mean gap relative to continuous exposure was $8.82\%$ in the early comparison and $4.39\%$ in the late comparison (Table~\ref{tab:exposure}). The absolute gap was smaller in the late window for 34 of 40 seeds in M3 and 38 of 40 in M1. Both regimes therefore show this pattern, including M1 without rationalization. The windows share seeds and differ in their initial states and endpoints. These contrasts cannot identify when a group forms or determine whether groups eventually become independent of algorithmic exposure.
+
 \subsection{Robustness Across Network Topologies and Population Scale}
 
 Experiment 4 compares M0 and M3 across four network conditions. Across Watts--Strogatz ($N=200$ and $N=500$), Stochastic Block Model ($N=200$), and Erd\H{o}s--R\'enyi ($N=200$) graphs, M0 consistently collapses to consensus ($\mathrm{Var}(x) = 0.0003$, $b \in [0.337, 0.367]$), whereas M3 consistently converges to high bimodal polarization ($\mathrm{Var}(x) \in [0.4918, 0.4959]$, $b \approx 0.995$, $C \in [0.950, 0.952]$; Figure~\ref{fig:robustness}).
@@ -259,7 +290,7 @@ Experiment 4 compares M0 and M3 across four network conditions. Across Watts--St
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.95\linewidth]{figures/fig4_robustness_topologies.pdf}
-  \caption{Robustness of polarization and within-tribe cohesion across Watts--Strogatz networks ($N=200,500$) and stochastic block and Erd\H{o}s--R\'enyi networks ($N=200$) ($n=20$ replicates per cell).}
+  \caption{Robustness of polarization and within-group opinion similarity across Watts--Strogatz networks ($N=200,500$) and stochastic block and Erd\H{o}s--R\'enyi networks ($N=200$) ($n=20$ replicates per cell).}
   \label{fig:robustness}
 \end{figure}
 
@@ -267,18 +298,22 @@ Experiment 4 compares M0 and M3 across four network conditions. Across Watts--St
 
 \paragraph{Agreement and evidence (Table~\ref{tab:ablation}).} ``A community does not become tribal by reaching an agreement, just as a scientific study does not lose its value because other teams reproduce its findings.'' (\textit{Tribalismo Digital}, p.~42).
 
+\paragraph{Interpreting delayed convergence (Figure~\ref{fig:ablation}, panel~A).} I think that when you run out of arguments to defend your position, someone else in your tribe comes along and offers you a new one. As a result, it takes you longer to reconsider your views.
+
 \paragraph{Exposure and conviction (Figure~\ref{fig:hysteresis}).} ``Changing what we see for a while is not the same as changing our deeply held convictions.'' ``We can deactivate an account for a while and still keep our friendships, resentments and previous reading intact.'' ``Technology changes the environment in which these ties are expressed. It does not replace them entirely.'' (\textit{Tribalismo Digital}, p.~67).
+
+\paragraph{A hypothesis about internal cohesion and intergroup conflict.} I think that once a tribe has formed, the algorithm becomes less necessary, but I'm not sure.
 
 \paragraph{Methodological Limitations.}
 As a stylized theoretical ABM, this study explores two mechanisms under explicit assumptions. The agents exchange opinions. The variables represent alignment and validation indirectly, without measuring the content of explanations, the truth of a belief, or the intentions of a group. Three simplifications warrant future work: (1) opinions are modeled on a single continuous dimension rather than correlated multi-issue belief spaces \citep{tornberg2022digital}; (2) network edges remain static rather than co-evolving through unfriending or algorithmic rewiring; and (3) agents share homogeneous baseline parameters ($\varepsilon_0, \alpha, \gamma$) rather than heterogeneous personality or status distributions. Empirical calibration against longitudinal social-media corpora remains an important next step.
 
 \section{Reproducibility and Open Artifacts}
 
-Version~1.0.1 corrects the parameter descriptions, update order, time indexing and interpretation of the simulation results. The code for the model and the simulation outputs are unchanged from \href{https://doi.org/10.5281/zenodo.25668614}{Zenodo v1.0.0}. The \href{https://github.com/rodoproduce/antagonistic-symbiosis-abm/tree/v1.0.1}{v1.0.1 repository} includes \texttt{check\_results.py} to reproduce the matched comparisons from the archived CSV files.
+\href{https://github.com/rodoproduce/antagonistic-symbiosis-abm/tree/v1.1.0}{Version 1.1.0} includes the model, the original data and the exploratory extension. The \href{https://doi.org/10.5281/zenodo.25668613}{Zenodo archive} links all versions. Run \texttt{check\_results.py} for the four original experiments and \texttt{check\_exposure.py} for Table~\ref{tab:exposure}. To reproduce the paired data in \texttt{exposure\_control.csv}, run \texttt{exposure\_control.py}. The archived field \texttt{tribe\_cohesion} denotes within-group opinion similarity ($C$).
 
 \paragraph{Declarations.} No preregistration. No competing interests declared. The author wrote \textit{Tribalismo Digital}, the source of the conceptual framework. Data consist of simulated agents.
 
-\paragraph{Use of AI tools.} Google Gemini assisted with code and simulations. OpenAI Codex assisted with drafting and editing the text, translating the quoted passages from Spanish, comparing runs by seed, arranging figures and checking the code and results. The extent of AI-generated wording in the original working paper remains to be verified by the author.
+\paragraph{Use of AI tools.} Google Gemini assisted with code and simulations. OpenAI Codex assisted with drafting and editing the text, translating the book excerpts and the author's reflections on Figures~\ref{fig:ablation} and~\ref{fig:hysteresis} from Spanish, comparing runs by seed, preparing figures and checking the code and results. Codex also implemented and ran the exploratory controls and drafted the account of that analysis. The extent of AI-generated wording in the original working paper remains to be verified by the author.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

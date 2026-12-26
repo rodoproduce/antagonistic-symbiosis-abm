@@ -1,0 +1,21 @@
+{
+  "title": "Antagonistic Symbiosis and Distributed Rationalization: An Agent-Based Model of Emergent Tribal Cohesion in Digital Networks",
+  "creators": [
+    {
+      "name": "Belsito, Rodrigo Alejandro",
+      "affiliation": "Independent Researcher, Mar del Plata, Argentina"
+    }
+  ],
+  "description": "<p>Python implementation of an agent-based model of antagonistic symbiosis and distributed rationalization. This release contains the model, tests, outputs from 1,135 simulations, plotting scripts, figures, and a working paper. It compares four model regimes and examines network structure and persistence of polarization after non-local exposure is disabled.</p><p>The conceptual framework comes from Rodrigo Alejandro Belsito's book Tribalismo Digital (2026). Google Gemini assisted with the code and simulations. OpenAI Codex assisted with English wording in the definitions and discussion, the book citation, figure layout, compilation, and testing. All results are outputs of a computational model. No human participant data were collected.</p><p>The code is licensed under MIT. Simulation data (CSV and JSON), figures and the preprint are licensed under CC BY 4.0.</p>",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "license": "mit",
+  "keywords": [
+    "agent-based modeling",
+    "opinion dynamics",
+    "affective polarization",
+    "digital tribalism",
+    "antagonistic symbiosis",
+    "distributed rationalization"
+  ]
+}

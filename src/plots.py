@@ -80,7 +80,7 @@ def plot_fig1_ablation() -> None:
     ax.set_ylim(0.0, 1.0)
     ax.grid(alpha=0.25, linestyle="--")
 
-    # Panel B: Within-Tribe Cohesion over time
+    # Panel B: Within-group opinion similarity over time
     ax = axes[1]
     for regime in ["M0_Baseline", "M1_Symbiosis", "M2_Rationalization", "M3_Full"]:
         sub = df_traj[df_traj["regime"] == regime]
@@ -98,13 +98,13 @@ def plot_fig1_ablation() -> None:
             color=PALETTE[regime],
             alpha=0.14,
         )
-    ax.set_title("B. Within-Tribe Cohesion Over Time")
+    ax.set_title("B. Within-Group Opinion Similarity")
     ax.set_xlabel("Time step $t$")
-    ax.set_ylabel("Tribe Cohesion $C$")
+    ax.set_ylabel("Opinion similarity $C$")
     ax.set_ylim(0.0, 1.05)
     ax.grid(alpha=0.25, linestyle="--")
 
-    # Panel C: Final Polarization & Cohesion comparison bars
+    # Panel C: Final polarization and within-group opinion similarity
     ax = axes[2]
     order = ["M0_Baseline", "M1_Symbiosis", "M2_Rationalization", "M3_Full"]
     short_labels = ["M0\nBase", "M1\nSymb.", "M2\nRat.", "M3\nFull"]
@@ -134,7 +134,7 @@ def plot_fig1_ablation() -> None:
         capsize=3,
         color="#1E3A8A",
         alpha=0.85,
-        label="Tribe Cohesion",
+        label="Similarity $C$",
     )
     ax.set_title("C. Final State ($t=300$, $n=40$)")
     ax.set_xticks(x_pos)
@@ -166,7 +166,7 @@ def plot_fig2_phase_diagram() -> None:
 
     for ax, piv, title, cmap in [
         (axes[0], piv_pol, "A. Final Polarization $\\mathrm{Var}(x)$", "YlOrRd"),
-        (axes[1], piv_coh, "B. Within-Tribe Cohesion $C$", "YlGnBu"),
+        (axes[1], piv_coh, "B. Within-Group Opinion Similarity $C$", "YlGnBu"),
     ]:
         im = ax.imshow(
             piv.values,
@@ -288,7 +288,7 @@ def plot_fig4_robustness() -> None:
 
     for ax, metric, title, ylabel in [
         (axes[0], "polarization", "A. Polarization Across Topologies & Scale", "Polarization $\\mathrm{Var}(x)$"),
-        (axes[1], "tribe_cohesion", "B. Within-Tribe Cohesion Across Topologies & Scale", "Tribe Cohesion $C$"),
+        (axes[1], "tribe_cohesion", "B. Within-Group Opinion Similarity", "Opinion similarity $C$"),
     ]:
         m0_means = [
             df[(df["condition"] == c) & (df["regime"] == "M0_Baseline")][metric].mean()

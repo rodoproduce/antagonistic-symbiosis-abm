@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{153, 27, 27}
+\definecolor{slate}{RGB}{51, 65, 85}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=slate,
+  pdftitle={Antagonistic Symbiosis and Distributed Rationalization: An Agent-Based Model of Emergent Tribal Cohesion in Digital Networks},
+  pdfauthor={Rodrigo Alejandro Belsito}
+}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\color{slate} Antagonistic Symbiosis and Distributed Rationalization (Preprint)}
+\rhead{\footnotesize\color{slate} R. A. Belsito}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{\Large Antagonistic Symbiosis and Distributed Rationalization:\\
+An Agent-Based Model of Emergent Tribal Cohesion in Digital Networks}}
+
+\author{%
+  \textbf{Rodrigo Alejandro Belsito}\\
+  \small Independent Researcher, Mar del Plata, Buenos Aires, Argentina\\
+  \small \textit{Preprint} \enspace\textbar\enspace \href{https://rodrigobelsito.wordpress.com/}{\texttt{rodrigobelsito.wordpress.com}}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent Standard bounded-confidence models of opinion dynamics explain ideological clustering through homophilous attraction, yet they struggle to account for two pervasive features of contemporary digital ecosystems: (i) rival ideological camps appear to depend on one another's hostility to sustain internal discipline, and (ii) entrenched polarization persists even when algorithmic outrage amplification is removed. Drawing on the conceptual framework of \textit{antagonistic symbiosis} (\textit{simbiosis antag\'onica}) and \textit{distributed rationalization} (\textit{racionalizaci\'on distribuida}), we formulate a two-state continuous-opinion agent-based model (ABM) documented under the ODD protocol. Each agent holds an opinion $x_i(t) \in [-1,1]$, a perceived out-group threat level $\tau_i(t) \in [0,1]$, and a stock of in-group justificatory armor $r_i(t) \in [0,1]$ that narrows effective tolerance and shields beliefs from pragmatic moderation. Across $1{,}135$ Monte Carlo simulations spanning a four-regime ablation study, a 49-cell $(\alpha,\beta)$ phase sweep, an algorithmic de-escalation shock experiment, and topological robustness checks (Watts--Strogatz, Stochastic Block Model, and Erd\H{o}s--R\'enyi networks; $N \in \{200, 500\}$), we obtain three primary results. First, distributed rationalization alone is inert under baseline conditions ($\mathrm{Var}(x) = 0.0003$, identical to consensus baseline; $p = 0.118$). Second, combining antagonistic symbiosis with distributed rationalization produces a strongly super-additive polarization regime ($\mathrm{Var}(x) = 0.4945$ vs.\ $0.2675$ for symbiosis alone, an $+84.9\%$ increase; Cohen's $d = 20.09$, $p < 10^{-13}$) alongside significantly tighter within-tribe cohesion ($C = 0.9499$ vs.\ $0.9387$, $d = 2.74$, $p < 10^{-12}$). Third, shutting off algorithmic amplification ($\beta: 0.45 \to 0$) fails to restore consensus in polarized systems, and rationalized tribes retain significantly more polarization ($95.77\%$ vs.\ $93.32\%$, $d = 0.77$, $p = 0.0024$) at nearly double the absolute polarization floor ($0.4815$ vs.\ $0.2593$). These findings formalize why platform-level algorithmic fixes alone rarely reverse mature digital tribalism once collective rationalization infrastructures have consolidated.
+
+\vspace{4pt}
+\noindent\textbf{Keywords:} agent-based modeling; affective polarization; antagonistic symbiosis; distributed rationalization; opinion dynamics; hysteresis; digital tribalism.
+\end{abstract}
+
+\section{Introduction}
+
+Digital communication platforms were widely expected to foster deliberative convergence by lowering the cost of cross-cutting exposure. Instead, empirical research documents rising affective polarization---marked by mutual out-group hostility and social sorting---across numerous democratic media environments \citep{iyengar2019origins,tornberg2022digital}. Field experiments further demonstrate that exposing social media users to opposing partisan viewpoints can intensify rather than moderate ideological positions \citep{bail2018exposure}.
+
+Classical agent-based models (ABMs) of social influence provide indispensable baselines for studying how micro-level interaction rules produce macro-level opinion structures \citep{axelrod1997dissemination,deffuant2000mixing,hegselmann2002opinion,flache2017models}. In bounded-confidence models, agents average opinions with peers inside a fixed tolerance radius $\varepsilon$, generating either consensus or fragmented clusters depending on $\varepsilon$. Extensions incorporating negative influence or non-local interaction show how cross-cutting exposure can trigger bipolarization \citep{flache2017models,tornberg2022digital}.
+
+The model draws on two mechanisms proposed in \textit{Tribalismo Digital}.\footnote{Rodrigo Alejandro Belsito, \href{https://rodrigobelsito.wordpress.com/tribalismo-digital/}{\textit{Tribalismo Digital: Por qu\'e defendemos lo indefendible en un mundo que nunca tuvo tanta informaci\'on}}, first digital edition, November 2026. See chap.~5, p.~53, on antagonistic symbiosis and chap.~4, pp.~40--41, on distributed rationalization.}
+
+\begin{enumerate}
+  \item \textbf{Antagonistic Symbiosis (\textit{simbiosis antag\'onica}).} Two communities in genuine conflict may come to depend on each other for visibility and internal cohesion. Each response keeps the rival in public view, even if neither side wants the other to survive. This can happen without coordination. The model captures the cohesion component by allowing perceived threat to strengthen in-group alignment.
+  \item \textbf{Distributed Rationalization (\textit{racionalizaci\'on distribuida}).} Different people contribute explanations that, as they circulate together, can protect a shared belief in the face of contrary evidence. Some explanations may be true. A common account can emerge without a single author. This idea relates to motivated reasoning \citep{kunda1990case} and the argumentative theory of reasoning \citep{mercier2011why}. The model uses accumulated in-group validation as a proxy for this process.
+\end{enumerate}
+
+In this paper, we formalize both mechanisms in a parsimonious, reproducible agent-based model and evaluate three falsifiable hypotheses:
+\begin{itemize}
+  \item \textbf{H1 (Super-Additive Synergy):} While distributed rationalization alone cannot trigger polarization in the absence of out-group threat, coupling it with antagonistic symbiosis produces substantially higher polarization and tighter within-tribe cohesion than antagonistic symbiosis alone.
+  \item \textbf{H2 (Algorithmic Phase Transition):} Increasing non-local extremity-biased exposure ($\beta$) and antagonistic coupling ($\alpha$) drives a sharp transition from moderate consensus to entrenched bimodal tribalism.
+  \item \textbf{H3 (Post-Intervention Hysteresis):} Once distributed rationalization accumulates, disabling algorithmic amplification ($\beta \to 0$) fails to restore consensus, leaving rationalized tribes locked at a markedly higher polarization floor than non-rationalized tribes.
+\end{itemize}
+
+\takeaway{Core Contribution}{We show computationally that distributed rationalization is inert in isolation yet acts as a locking multiplier under antagonistic symbiosis, explaining why purely algorithmic de-escalation often fails to depolarize mature digital tribes.}
+
+\section{Theoretical Background and Related Work}
+
+Computational models of social influence have long grappled with Axelrod's foundational puzzle: if interpersonal interaction tends to make people more alike, why do durable cultural and ideological divisions persist \citep{axelrod1997dissemination}? \citet{flache2017models} classify the literature into three canonical families: assimilative influence models, similarity-biased (bounded-confidence) models \citep{deffuant2000mixing,hegselmann2002opinion}, and repulsive (negative-influence) models.
+
+Recent work has shifted attention from purely local interactions to platform-mediated, non-local exposure. \citet{tornberg2022digital} demonstrates that digital media can drive affective polarization through partisan sorting even without explicit negative influence, simply by replacing local cross-cutting neighborhoods with non-local interactions that align disparate identities into a single cleavage. Empirically, \citet{bail2018exposure} show that exposure to opposing partisan bots on Twitter increased conservatism among Republican respondents, underscoring that cross-cutting contact under salient group identity can backfire.
+
+Parallel insights from cognitive psychology suggest why such backfire effects become self-sealing. \citet{kunda1990case} established that directional goals bias memory search and belief evaluation toward identity-congruent conclusions. Extending this view to evolutionary social cognition, \citet{mercier2011why} argue that human reasoning evolved primarily as an argumentative device to produce justifications that persuade peers and defend group stances rather than to converge neutrally on truth. Yet standard bounded-confidence models typically treat the confidence threshold $\varepsilon$ as a fixed exogenous constant. By endogenizing both threat-amplified in-group conformity ($\tau_i$) and argument-driven epistemic shielding ($r_i$), our model bridges opinion-dynamics ABMs with the psychology of motivated, collective rationalization.
+
+\section{Model Specification (ODD Protocol)}
+
+To ensure transparency and exact replicability, we describe the model following the updated ODD (Overview, Design concepts, Details) protocol \citep{grimm2020odd}.
+
+\subsection{Purpose and Patterns}
+The purpose of the model is theoretical exploration: to evaluate how antagonistic symbiosis and distributed rationalization interact on social networks to generate bimodal polarization, tight within-tribe cohesion, and hysteresis under algorithmic de-escalation. Target macro-level patterns include unimodal consensus under baseline drift, sharp bimodal divergence under antagonistic coupling, and asymmetric persistence following intervention.
+
+\subsection{Entities, State Variables, and Scales}
+The model consists of $N$ individual agents ($N=200$ in baseline experiments; $N=500$ in scale checks) connected by a static undirected social network $G=(V,E)$ with mean degree $\langle k \rangle = 8$. Each agent $i \in \{1,\dots,N\}$ is characterized at discrete time step $t \in \{0, 1, \dots, T\}$ by three continuous state variables:
+\begin{itemize}
+  \item \textbf{Opinion} $x_i(t) \in [-1, 1]$, representing stance on a contested ideological dimension.
+  \item \textbf{Perceived out-group threat} $\tau_i(t) \in [0, 1]$, capturing decaying memory of recent hostile encounters.
+  \item \textbf{Distributed rationalization stock} $r_i(t) \in [0, 1]$, representing accumulated in-group justificatory armor.
+\end{itemize}
+
+\subsection{Process Overview and Scheduling}
+At each discrete step $t$, all agents update synchronously in four sequential sub-steps: (1) partner selection (local neighbor vs.\ non-local algorithmic feed), (2) opinion update incorporating in-group assimilation, out-group repulsion, pragmatic moderation drift, and idiosyncratic noise, (3) perceived threat update, and (4) distributed rationalization update.
+
+\subsection{Design Concepts}
+\textit{Emergence:} Macro-level bipolarization, within-tribe cohesion, and post-shock hysteresis emerge from micro-level interactions without imposed group labels. \textit{Adaptation:} Agents dynamically adjust their effective openness $\varepsilon_i^{\mathrm{eff}}(t)$ as rationalization accumulates. \textit{Sensing:} Agents observe only the current opinion $x_j(t)$ of their sampled interaction partner $j$. \textit{Stochasticity:} Initial opinions, network wiring, partner sampling, and Gaussian dissent noise are stochastic and controlled via explicit random seeds.
+
+\subsection{Initialization and Input Data}
+Opinions are initialized uniformly as $x_i(0) \sim \mathcal{U}(-1,1)$ (with a mild $\pm 0.15$ community offset in the Stochastic Block Model condition). Threat starts at $\tau_i(0) = 0$, and rationalization starts at $r_i(0) = 0.10$ when enabled ($0$ when disabled). No external empirical input data are used.
+
+\subsection{Submodels and Formal Equations}
+
+\paragraph{1. Algorithmic Partner Selection.}
+With probability $1 - \beta$, agent $i$ selects a partner $j$ uniformly from its local neighborhood $\mathcal{N}(i)$. With probability $\beta$ (algorithmic non-local exposure), $j \neq i$ is sampled from the full population with probability proportional to extremity, $P(j) \propto |x_j(t)| + 0.05$, capturing engagement-optimizing feeds that amplify salient extreme voices.
+
+\paragraph{2. Effective Confidence Bound.}
+Accumulated rationalization narrows agent $i$'s openness to dissimilar opinions:
+\begin{equation}
+  \varepsilon_i^{\mathrm{eff}}(t) = \varepsilon_0 \left(1 - \lambda \, r_i(t)\right),
+\end{equation}
+where $\varepsilon_0 = 0.45$ is the baseline confidence threshold and $\lambda \in [0,1)$ controls shielding strength ($\lambda = 0.70$ when enabled).
+
+\paragraph{3. Opinion Dynamics and Antagonistic Symbiosis.}
+Let $\Delta_{ij} = x_j(t) - x_i(t)$ and $d_{ij} = |\Delta_{ij}|$.
+\begin{itemize}
+  \item \textit{In-group assimilation ($d_{ij} \le \varepsilon_i^{\mathrm{eff}}(t)$):}
+  \begin{equation}
+    \Delta x_i^{\mathrm{in}} = \min\!\big(0.5,\, \mu\,(1 + \alpha\,\tau_i(t))\big)\,\Delta_{ij},
+  \end{equation}
+  where $\alpha \ge 0$ is the antagonistic symbiosis coupling. Perceived threat $\tau_i$ accelerates conformity toward in-group peers.
+  \item \textit{Out-group reactive repulsion ($d_{ij} > \theta_{\mathrm{out}}$):}
+  \begin{equation}
+    \Delta x_i^{\mathrm{out}} = -\mu_{\mathrm{rep}}\,\alpha\,\mathrm{sign}(\Delta_{ij})\,(1 - |x_i(t)|),
+  \end{equation}
+  with smooth boundary damping $(1 - |x_i|)$ preventing artificial hard-boundary artifacts.
+  \item \textit{Pragmatic moderation drift and dissent noise:}
+  \begin{equation}
+    x_i(t+1) = \mathrm{clip}\!\Big(x_i(t) + \Delta x_i^{\mathrm{in}} + \Delta x_i^{\mathrm{out}} - \kappa\,(1 - \lambda\,r_i(t))\,x_i(t) + \xi_i(t),\, -1,\, 1\Big),
+  \end{equation}
+  where $\kappa = 0.012$ represents everyday pragmatic pull toward moderation (damped by rationalization $r_i$) and $\xi_i(t) \sim \mathcal{N}(0, \sigma^2)$ with $\sigma = 0.010$ represents idiosyncratic dissent.
+\end{itemize}
+
+\paragraph{4. Threat and Rationalization Updates.}
+Perceived threat decays at rate $\delta_\tau = 0.10$ and rises upon hostile out-group encounters ($d_{ij} > \theta_{\mathrm{out}}$):
+\begin{equation}
+  \tau_i(t+1) = \min\!\Big(1,\, (1-\delta_\tau)\tau_i(t) + \mathbb{I}[d_{ij} > \theta_{\mathrm{out}}]\,\eta_\tau\,\frac{d_{ij}}{2}\Big).
+\end{equation}
+Distributed rationalization decays slowly ($\delta_r = 0.012$) and accumulates during in-group validation ($d_{ij} \le \varepsilon_i^{\mathrm{eff}}$), boosted by active threat:
+\begin{equation}
+  r_i(t+1) = \min\!\Big(1,\, (1-\delta_r)r_i(t) + \mathbb{I}[d_{ij} \le \varepsilon_i^{\mathrm{eff}}]\,\gamma\,(0.4 + 0.6\,\tau_i(t))\Big).
+\end{equation}
+
+\begin{table}[!htbp]
+\centering
+\caption{Baseline model parameters and experimental regimes.}
+\label{tab:params}
+\begin{tabularx}{\linewidth}{llXl}
+\toprule
+\textbf{Symbol} & \textbf{Parameter} & \textbf{Interpretation} & \textbf{Default} \\
+\midrule
+$N, T$ & Agents, steps & Population size and simulation horizon & $200, 300$ \\
+$\varepsilon_0, \theta_{\mathrm{out}}$ & Confidence, antagonism & Baseline assimilation and out-group thresholds & $0.45, 0.60$ \\
+$\mu, \mu_{\mathrm{rep}}$ & Assimilation, repulsion & Base convergence and reactive repulsion rates & $0.20, 0.032$ \\
+$\kappa, \sigma$ & Moderation, noise & Pragmatic drift toward center; Gaussian dissent & $0.012, 0.010$ \\
+$\alpha, \beta$ & Symbiosis, algorithm & Antagonistic coupling; non-local extreme feed prob. & $0.85, 0.35$ \\
+$\gamma, \lambda$ & Rationalization, shield & In-group argument accumulation; shielding factor & $0.10, 0.70$ \\
+$\delta_\tau, \eta_\tau$ & Threat decay, gain & Memory decay and accumulation of out-group threat & $0.10, 0.45$ \\
+$\delta_r$ & Rationalization decay & Forgetting rate of unreinforced justifications & $0.012$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Experimental Design and Evaluation Metrics}
+
+We evaluate the system across four macro-level indicators: (1) \textbf{Polarization} $\mathrm{Var}(x) \in [0,1]$, (2) \textbf{Sarle's Bimodality Coefficient} $b = (g_1^2 + 1) / g_2$ (where $b > 0.555$ signals bimodality), (3) \textbf{Within-Tribe Cohesion} $C = \mathrm{clip}(1 - \bar{s}_{\mathrm{hemi}}/0.5, 0, 1)$, where $\bar{s}_{\mathrm{hemi}}$ is the average standard deviation within negative ($x<0$) and positive ($x \ge 0$) hemispheres, and (4) \textbf{Inter-Tribe Gap} $\Delta\bar{x} = \bar{x}_{+} - \bar{x}_{-} \in [0,2]$ alongside moderate share ($|x_i| < 0.25$).
+
+Four computational experiments totaling $1{,}135$ independent runs were executed:
+\begin{enumerate}
+  \item \textbf{Four-Regime Ablation ($n=40$ per regime; $160$ runs):} Comparing M0 (Baseline, $\alpha=0, \gamma=0$), M1 (Antagonistic Symbiosis only, $\alpha=0.85, \gamma=0$), M2 (Distributed Rationalization only, $\alpha=0, \gamma=0.10$), and M3 (Full model, $\alpha=0.85, \gamma=0.10$) at $\beta = 0.30$ on Watts--Strogatz networks.
+  \item \textbf{2D Phase Sweep ($49$ cells $\times 15$ replicates; $735$ runs):} Varying $\alpha \in [0, 1.5]$ and $\beta \in [0, 0.6]$ in the Full model.
+  \item \textbf{Algorithmic De-escalation / Hysteresis Shock ($n=40$ per regime; $80$ runs):} Running M1 and M3 for $T=500$ steps with $\beta = 0.45$ until $t=250$, then setting $\beta = 0.0$ for $t \in [250, 500]$ under elevated dissent ($\sigma = 0.012$) to measure polarization retention $\mathrm{Var}(x_{500}) / \mathrm{Var}(x_{250})$.
+  \item \textbf{Topological and Scale Robustness ($n=20$ per cell; $160$ runs):} Comparing M0 vs.\ M3 across Watts--Strogatz ($N=200$ and $N=500$), Stochastic Block Model ($N=200$), and Erd\H{o}s--R\'enyi ($N=200$) networks.
+\end{enumerate}
+
+Pairwise comparisons use two-sided Mann--Whitney $U$ tests and Cohen's $d$ effect sizes.
+
+\section{Results}
+
+\subsection{Super-Additive Synergy in the Four-Regime Ablation (H1)}
+
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} summarize the ablation outcomes at $t=300$. Under M0 (Baseline), pragmatic drift and local assimilation drive the population to a unimodal moderate consensus ($\mathrm{Var}(x) = 0.0003$, $b = 0.3415$, $100\%$ moderates). Crucially, enabling distributed rationalization alone (M2) produces virtually identical moderate consensus ($\mathrm{Var}(x) = 0.0003$, $b = 0.3411$; Mann--Whitney vs.\ M0: $U = 963.0$, $p = 0.118$), even though agents accumulate maximal rationalization ($r = 1.00$). Without out-group threat, collective rationalization simply solidifies the prevailing moderate consensus.
+
+\begin{table}[!htbp]
+\centering
+\caption{Experiment 1: Final macro-level outcomes across four model regimes ($t=300$, $n=40$ replicates per regime; mean $\pm$ SD).}
+\label{tab:ablation}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Regime} & \textbf{Polarization $\mathrm{Var}(x)$} & \textbf{Bimodality $b$} & \textbf{Cohesion $C$} & \textbf{Inter-Tribe Gap} & \textbf{Moderates (\%)} \\
+\midrule
+M0: Baseline (BC) & $0.0003 \pm 0.0000$ & $0.3415 \pm 0.0376$ & $0.9782 \pm 0.0018$ & $0.0315 \pm 0.0035$ & $100.0$ \\
+M1: Symbiosis Only & $0.2675 \pm 0.0110$ & $0.9860 \pm 0.0026$ & $0.9387 \pm 0.0047$ & $1.0381 \pm 0.0198$ & $0.0$ \\
+M2: Rationalization Only & $0.0003 \pm 0.0000$ & $0.3411 \pm 0.0388$ & $0.9772 \pm 0.0031$ & $0.0331 \pm 0.0079$ & $100.0$ \\
+\textbf{M3: Full (AS + DR)} & $\mathbf{0.4945 \pm 0.0116}$ & $\mathbf{0.9949 \pm 0.0007}$ & $\mathbf{0.9499 \pm 0.0033}$ & $\mathbf{1.4094 \pm 0.0154}$ & $\mathbf{0.0}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Introducing antagonistic symbiosis alone (M1) breaks consensus and establishes clear bimodal polarization ($\mathrm{Var}(x) = 0.2675 \pm 0.0110$, $b = 0.9860$, inter-tribe gap $= 1.0381$; M1 vs.\ M0: $d = 34.27$, $p = 1.44 \times 10^{-14}$). When both mechanisms operate jointly (M3), however, polarization surges by $+84.9\%$ over M1 alone ($\mathrm{Var}(x) = 0.4945 \pm 0.0116$, inter-tribe gap $= 1.4094$; M3 vs.\ M1: $U = 1600.0$, $d = 20.09$, $p = 1.44 \times 10^{-14}$). Simultaneously, within-tribe cohesion increases significantly from $0.9387$ in M1 to $0.9499$ in M3 ($U = 1566.0$, $d = 2.74$, $p = 1.76 \times 10^{-13}$). This confirms H1: distributed rationalization is inert in isolation but acts as a powerful super-additive amplifier once antagonistic symbiosis divides the network.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_ablation_trajectories.pdf}
+  \caption{Four-regime ablation dynamics ($n=40$ replicates, shaded bands show $\pm 1$ SD). M0 and M2 converge to unimodal consensus; M1 generates moderate bipolarity; M3 produces super-additive polarization and tighter within-tribe cohesion.}
+  \label{fig:ablation}
+\end{figure}
+
+\subsection{Phase Transition Across Symbiosis and Algorithmic Amplification (H2)}
+
+Figure~\ref{fig:phase} maps final polarization and within-tribe cohesion across the 49-cell $(\alpha, \beta)$ grid ($735$ runs). At $\alpha = 0$ (no antagonistic symbiosis), the system remains in consensus ($\mathrm{Var}(x) = 0.0004$) regardless of algorithmic exposure $\beta$. Once $\alpha$ crosses a critical threshold ($\alpha \ge 0.50$), polarization rises sharply and scales monotonically with both $\alpha$ and $\beta$, progressing from $\mathrm{Var}(x) = 0.4501$ ($C = 0.9503$) at the center cell $(\alpha=0.75, \beta=0.30)$ to $\mathrm{Var}(x) = 0.6551$ ($C = 0.9589$) at $(\alpha=1.50, \beta=0.60)$. Notably, algorithmic amplification $\beta$ acts as an accelerant rather than a standalone cause: it dramatically intensifies tribalization only when paired with non-zero antagonistic coupling $\alpha$, supporting H2.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig2_phase_diagram.pdf}
+  \caption{2D phase diagram over antagonistic symbiosis coupling $\alpha$ and algorithmic amplification $\beta$ ($15$ replicates per cell, $735$ total runs).}
+  \label{fig:phase}
+\end{figure}
+
+\subsection{Post-Intervention Hysteresis After Algorithmic Shutdown (H3)}
+
+Experiment 3 tests whether turning off algorithmic amplification ($\beta: 0.45 \to 0$ at $t=250$) restores consensus. As shown in Figure~\ref{fig:hysteresis}, neither M1 nor M3 returns to moderation after $250$ post-intervention steps. However, distributed rationalization substantially strengthens lock-in: M3 retains $95.77\% \pm 2.76\%$ of its pre-shock polarization (moving only from $0.5027$ to $0.4815$), compared to $93.32\% \pm 3.56\%$ in M1 ($0.2778$ to $0.2593$; Mann--Whitney $U = 1116.0$, Cohen's $d = 0.77$, $p = 0.0024$). Post-shock within-tribe cohesion also remains higher under M3 ($0.9132$ vs.\ $0.8851$). Because justificatory armor $r_i$ simultaneously narrows $\varepsilon_i^{\mathrm{eff}}$ and dampens pragmatic moderation drift $\kappa$, removing the algorithmic trigger leaves an entrenched tribal equilibrium nearly twice as polarized as in the non-rationalized regime (H3 confirmed).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig3_hysteresis_shock.pdf}
+  \caption{Algorithmic de-escalation shock ($\beta: 0.45 \to 0$ at $t=250$, $n=40$ replicates). Distributed rationalization increases polarization retention ($p=0.0024$) and locks tribes at nearly double the absolute polarization floor.}
+  \label{fig:hysteresis}
+\end{figure}
+
+\subsection{Robustness Across Network Topologies and Population Scale}
+
+Experiment 4 verifies that the core divergence between M0 and M3 is not an artifact of Watts--Strogatz wiring or population size. Across Watts--Strogatz ($N=200$ and $N=500$), Stochastic Block Model ($N=200$), and Erd\H{o}s--R\'enyi ($N=200$) graphs, M0 consistently collapses to consensus ($\mathrm{Var}(x) = 0.0003$, $b \in [0.337, 0.367]$), whereas M3 consistently converges to high bimodal polarization ($\mathrm{Var}(x) \in [0.4918, 0.4959]$, $b \approx 0.995$, $C \in [0.950, 0.952]$; Figure~\ref{fig:robustness}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig4_robustness_topologies.pdf}
+  \caption{Robustness of polarization and within-tribe cohesion across Watts--Strogatz ($N=200, 500$), Stochastic Block Model ($N=200$), and Erd\H{o}s--R\'enyi ($N=200$) networks ($n=20$ replicates per cell).}
+  \label{fig:robustness}
+\end{figure}
+
+\section{Discussion and Limitations}
+
+A community may have good reasons to agree. What would persuade its members to reconsider? In M2, rationalization accumulates while opinions converge near the center. With antagonistic coupling active, adding rationalization increases polarization (M3 versus M1). In a real community, we would need to trace which explanations gained ground. Did members apply the same standard of evidence to claims that favored their position and to those that challenged it?
+
+By the time we switch off non-local exposure ($\beta = 0$), both simulated populations are already polarized. After 250 more steps in which agents interact only with their neighbors, M3 retains $95.77\%$ of its pre-intervention polarization and M1 retains $93.32\%$. The experiment leaves two questions open. Would an earlier intervention have changed the outcome? How long would such divisions persist on a real platform?
+
+\paragraph{Methodological Limitations.}
+As a stylized theoretical ABM, this study demonstrates the internal logical sufficiency of antagonistic symbiosis and distributed rationalization under explicit assumptions; it does not empirically estimate real-world parameter values. Three simplifications warrant future work: (1) opinions are modeled on a single continuous dimension rather than correlated multi-issue belief spaces \citep{tornberg2022digital}; (2) network edges remain static rather than co-evolving through unfriending or algorithmic rewiring; and (3) agents share homogeneous baseline parameters ($\varepsilon_0, \alpha, \gamma$) rather than heterogeneous personality or status distributions. Empirical calibration against longitudinal social-media corpora remains an important next step.
+
+\section{Reproducibility and Open Artifacts}
+
+All simulation code, unit tests, raw CSV outputs, statistical summaries, and figure-generation scripts are openly provided in the accompanying repository (\texttt{src/model.py}, \texttt{src/experiments.py}, \texttt{src/plots.py}, \texttt{tests/test\_model.py}). Every experiment uses fixed deterministic seeds (\texttt{numpy.random.default\_rng}) so all tables and figures can be reproduced exactly via \texttt{python3 -m src.experiments \&\& python3 -m src.plots}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

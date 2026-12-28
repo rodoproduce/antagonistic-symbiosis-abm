@@ -7,16 +7,17 @@
       "orcid": "0009-0000-4904-896X"
     }
   ],
-  "description": "<p>Agent-based model of antagonistic symbiosis and distributed rationalization. Version 1.1.0 adds an exploratory comparison of continuous, absent and withdrawn non-local exposure to the four original experiments. The archive contains the original 1,135 runs, 160 additional control trajectories summarized alongside 80 replicated withdrawal runs, reproducible code, figures and a working paper. The model rules and original results are unchanged. The comparison describes simulated populations under specified conditions and over finite intervals.</p><p>The conceptual framework comes from Rodrigo Alejandro Belsito's book Tribalismo Digital (2026). Google Gemini assisted with code and simulations. OpenAI Codex assisted with drafting and editing, translation from Spanish, figure layout, paired comparisons, code for the exploratory analysis, its execution and technical checks. The extent of AI-generated wording in the original working paper remains to be verified by the author.</p><p>The MIT License covers the code. CC BY 4.0 covers the simulation data (CSV and JSON), figures and working paper.</p>",
-  "version": "1.1.0",
+  "description": "Version 1.2.0 adds the Spanish manuscript “Simbiosis antagónica y racionalización distribuida. Un modelo basado en agentes para redes digitales” by Rodrigo Alejandro Belsito, the LaTeX sources and reproducible figures and tables. It retains the earlier English working paper. The agent-based model, 1,135 original simulation runs and 160 exploratory control trajectories are unchanged from version 1.1.0. At step 300, adding rationalization to the antagonistic regime increases the gap between mean opinions by 35.8% and overall opinion variance by 84.8%. Network ties are fixed. The study concerns simulated opinion dynamics. The conceptual framework comes from Belsito’s book Tribalismo digital (2026). Google Gemini assisted with code and simulations. OpenAI Codex assisted with earlier English drafts, Spanish copy-editing and organization, literature searches, mathematical presentation, figures, paired analyses, implementation of exploratory controls, technical checks and documentation. The MIT License covers code. CC BY 4.0 covers the simulation data, figures and working papers.",
+  "version": "1.2.0",
   "upload_type": "software",
   "license": "mit",
   "keywords": [
     "agent-based modeling",
     "opinion dynamics",
-    "affective polarization",
-    "digital tribalism",
+    "polarization",
     "antagonistic symbiosis",
-    "distributed rationalization"
+    "distributed rationalization",
+    "digital tribalism",
+    "tribalismo digital"
   ]
 }

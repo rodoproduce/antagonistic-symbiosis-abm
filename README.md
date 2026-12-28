@@ -2,11 +2,21 @@
 
 **Rodrigo Alejandro Belsito** · [ORCID](https://orcid.org/0009-0000-4904-896X) · Independent Researcher, Mar del Plata, Argentina
 
-[Working paper v1.1.0](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Zenodo archive for all versions](https://doi.org/10.5281/zenodo.25668613)
+## Simbiosis antagónica y racionalización distribuida · v1.2.0
+
+**[Leer el artículo en castellano](paper/Belsito_Simbiosis_y_racionalizacion_ES.pdf)** · [Fuentes LaTeX, datos y gráficos reproducibles](paper/Fuentes_y_datos_ES.zip)
+
+*Un modelo basado en agentes para redes digitales.* Esta edición conserva el modelo y los datos de la [versión 1.1.0](https://doi.org/10.5281/zenodo.25671328). En el experimento 1, al combinar la racionalización con el antagonismo, la distancia entre las opiniones medias de ambos grupos aumenta un 35,8 % y la varianza de las opiniones aumenta un 84,8 % respecto del antagonismo solo. Los vínculos de la red permanecen fijos. La simulación no mide el deterioro de una amistad.
+
+La página 8 identifica las fuentes y el uso de Gemini y Codex. Para compilar el artículo, descomprimí el ZIP en una carpeta aparte y ejecutá `tectonic main.tex` desde la carpeta `paper` del ZIP. El archivo `LEEME.md` incluye los pasos para regenerar las tablas y las figuras con los CSV del estudio.
+
+## English working paper and model
+
+[English working paper v1.1.0](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Zenodo archive for all versions](https://doi.org/10.5281/zenodo.25668613)
 
 This repository contains the Python model and data for *Antagonistic Symbiosis and Distributed Rationalization: An Agent-Based Model of Emergent Tribal Cohesion in Digital Networks*. The four original experiments contain 1,135 simulated runs. An exploratory extension adds 160 control trajectories. All data are simulated.
 
-## What's new in v1.1.0
+## Exploratory extension in v1.1.0
 
 After inspecting experiment 3, we added two controls to explore whether the timing of non-local exposure matters. This comparison was **exploratory and unregistered**. The original model rules, 1,135 simulation runs and four original experiments remain unchanged. The paper and figures now use *within-group opinion similarity* for the index C, stored in the original data as `tribe_cohesion` or `cohesion_mean`.
 
@@ -104,7 +114,7 @@ See the [v1.0.1 archive](https://doi.org/10.5281/zenodo.25669270) for the origin
 
 ## Research context and use of AI
 
-The conceptual framework comes from Rodrigo Alejandro Belsito's book [*Tribalismo Digital*](https://rodrigobelsito.wordpress.com/tribalismo-digital/) (2026). Google Gemini assisted with code and simulations. OpenAI Codex assisted with drafting and editing, translation from Spanish, figure layout, paired comparisons, code for the exploratory analysis, its execution and technical checks. The extent of AI-generated wording in the original working paper remains to be verified by the author.
+The conceptual framework comes from Rodrigo Alejandro Belsito's book [*Tribalismo Digital*](https://rodrigobelsito.wordpress.com/tribalismo-digital/) (2026). Google Gemini assisted with code and simulations. OpenAI Codex assisted with drafting and editing, translation from Spanish, figure layout, paired comparisons, code for the exploratory analysis, its execution and technical checks. The Spanish edition uses the author’s reflections and cited passages from his book. Codex assisted with selection, organization, copy-editing, technical presentation and documentation. Page 8 of the Spanish manuscript specifies these contributions. The exact extent of AI-generated wording in the earlier English draft is uncertain.
 
 ## License
 
